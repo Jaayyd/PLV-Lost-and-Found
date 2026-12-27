@@ -16,7 +16,8 @@ export const StudentFacultySignInForm = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm<StudentFacultySignInFormValues>();
   const [remember, setRemember] = useState<boolean>(false);
   const navigate = useNavigate();
@@ -33,13 +34,15 @@ export const StudentFacultySignInForm = () => {
 
       console.log(result);
 
-      if (result.student?.role === "STUDENT") {
+      if (result.role?.role === "STUDENT") {
         sessionStorage.setItem("authToken", result.token);
-        sessionStorage.setItem("student", JSON.stringify(result.student));
+        sessionStorage.setItem("student", JSON.stringify(result.role));
         navigate("/member");
       }
     } catch (error) {
-      console.error(error);
+      setError("root", {
+        message: error instanceof Error ? error.message : "Login failed",
+      });
     }
   };
 
@@ -59,7 +62,7 @@ export const StudentFacultySignInForm = () => {
             id="surname"
             type="text"
             {...register("surname", {
-              required: "surname is required",
+              required: "Surname is required",
             })}
             placeholder="e.g., Dela Cruz"
             className="w-full rounded-lg border border-gray-300 py-3 pr-4 pl-12 outline-none focus:border-blue-800"
@@ -86,23 +89,25 @@ export const StudentFacultySignInForm = () => {
             type="text"
             {...register("schoolId", {
               required: "School ID is required",
-              minLength: {
-                value: 7,
-                message: "school ID must be at least 7 characters",
-              },
-              maxLength: {
-                value: 8,
-                message: "school ID must be at most 8 characters",
+              setValueAs: (v: string) => v.trim().toUpperCase(),
+              pattern: {
+                value: /^(\d{2}|FAC)-\d{4}$/,
+                message: "Use 25-NNNN or FAC-NNNN format",
               },
             })}
             placeholder="25-0001 or FAC-0001"
             className="w-full rounded-lg border border-gray-300 py-3 pr-4 pl-12 outline-none focus:border-blue-800"
-            required
           />
         </div>
 
         {errors.schoolId && (
           <p className="error-text">{errors.schoolId.message}</p>
+        )}
+
+        {errors.root && (
+          <p className="error-text" role="alert">
+            {errors.root.message}
+          </p>
         )}
       </div>
 
@@ -110,7 +115,7 @@ export const StudentFacultySignInForm = () => {
         <RememberCheckedBox checked={remember} onChange={setRemember} />
       </div>
 
-      <LoginButton />
+      <LoginButton isSubmitting={isSubmitting}/>
     </form>
   );
 };

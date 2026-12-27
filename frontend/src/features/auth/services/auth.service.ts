@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/api/v1/auth";
+import { API_URL } from "../../../config/api";
 
 interface LoginCredentials {
   surname: string;
@@ -26,7 +26,7 @@ export const loginStudentFaculty = async ({
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result.message || "Login failed");
+    throw new Error(result.error.message);
   }
 
   return result.data;
