@@ -38,7 +38,7 @@ export const loginAdmin = async (data: loginAd) => {
 
   return {
     token,
-    admin: {
+    user: {
       id: user_id,
       role: user_role,
       firstName: first_name,
@@ -58,10 +58,10 @@ export const loginAdmin = async (data: loginAd) => {
 
 export const loginFaculty = async ({
   surname,
-  facultyNumber,
+  idNumbers,
 }: LoginFaculty) => {
   const credentials = validateCredentials(
-    await Repository.loginFaculty({ surname, facultyNumber }),
+    await Repository.loginFaculty({ surname, idNumbers }),
   );
 
   const {
@@ -84,7 +84,7 @@ export const loginFaculty = async ({
 
   return {
     token,
-    faculty: {
+    user: {
       id: user_id,
       role: user_role,
       firstName: first_name,
@@ -131,7 +131,7 @@ export const loginStudent = async ({ idNumbers, surname }: LoginStudent) => {
 
   return {
     token,
-    student: {
+    user: {
       id: user_id,
       role: user_role,
       firstName: first_name,
