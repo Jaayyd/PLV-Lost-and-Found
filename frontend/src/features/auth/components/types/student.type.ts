@@ -4,11 +4,11 @@ export interface StudentFacultySignInFormValues {
   errors: string;
 }
 
-export interface StudentFaculty {
-  role: "STUDENT";
-}
+export type StudentFaculty = {
+  role: "STUDENT" | "FACULTY";
+};
 
 export interface LoginStudentFacultyResponse {
   token: string;
-  student?: StudentFaculty;
+  user: StudentFaculty;
 }

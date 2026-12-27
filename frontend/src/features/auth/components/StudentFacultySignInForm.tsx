@@ -32,13 +32,12 @@ export const StudentFacultySignInForm = () => {
         schoolId: schoolId,
       });
 
-      console.log(result);
+      console.log(result)
 
-      if (result.role?.role === "STUDENT") {
-        sessionStorage.setItem("authToken", result.token);
-        sessionStorage.setItem("student", JSON.stringify(result.role));
+      if (result.user?.role === "STUDENT" || result.user?.role === "FACULTY") {
         navigate("/member");
       }
+
     } catch (error) {
       setError("root", {
         message: error instanceof Error ? error.message : "Login failed",
@@ -115,7 +114,7 @@ export const StudentFacultySignInForm = () => {
         <RememberCheckedBox checked={remember} onChange={setRemember} />
       </div>
 
-      <LoginButton isSubmitting={isSubmitting}/>
+      <LoginButton isSubmitting={isSubmitting} />
     </form>
   );
 };
