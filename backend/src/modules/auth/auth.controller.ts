@@ -7,9 +7,9 @@ import { facultyLoginSchema } from "../users/schemas/faculty.schema.js";
 import { loginStudentSchema } from "../users/schemas/student.schema.js";
 
 export const login = (req: Request, res: Response) => {
-  const { idNumbers, facultyNumber } = req.body ?? {};
+  const { idNumbers } = req.body ?? {};
 
-  const identifier = idNumbers ?? facultyNumber;
+  const identifier = idNumbers;
 
   if (typeof identifier !== "string")
     throw new AppError(400, "INVALID_ID", "ID number is required");
@@ -38,7 +38,7 @@ const loginFaculty = async (req: Request, res: Response) => {
 
   const result = await loginService.loginFaculty({
     surname: data.surname,
-    facultyNumber: data.facultyNumber,
+    idNumbers: data.idNumbers,
   });
 
   res.status(200).json({ data: result });

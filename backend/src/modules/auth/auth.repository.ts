@@ -23,7 +23,7 @@ export const login = async ({ idNumber, email }: loginAd) => {
 };
 
 export const loginFaculty = async ({
-  facultyNumber,
+  idNumbers,
   surname,
 }: LoginFaculty) => {
   const [rows] = await pool.execute<facultyRowLogin[]>(
@@ -37,7 +37,7 @@ export const loginFaculty = async ({
     JOIN departments d 
       ON d.department_id = u.department_id
   WHERE f.faculty_id = ? AND u.last_name = ? `,
-    [facultyNumber, surname],
+    [idNumbers, surname],
   );
 
   return rows[0] ?? null;
