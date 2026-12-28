@@ -7,7 +7,7 @@ const validFaculty: FacultySchema = {
   surname: "Santos",
   email: "maria.santos@plv.edu.ph",
   department: "CEIT",
-  facultyNumber: "FAC-0001",
+  idNumbers: "FAC-0001",
   staffType: "Academic",
 };
 
@@ -35,20 +35,20 @@ describe("Faculty registration validation", () => {
   });
 
   // Unit test: validates faculty number formats.
-  describe("facultyNumber validation", () => {
-    it("rejects invalid facultyNumber format", () => {
+  describe("idNumbers validation", () => {
+    it("rejects invalid idNumbers format", () => {
       const result = validateFaculty({
         ...validFaculty,
-        facultyNumber: "F-0001",
+        idNumbers: "F-0001",
       });
 
       assert.equal(result.success, false);
     });
 
-    it("rejects empty facultyNumber", () => {
+    it("rejects empty idNumbers", () => {
       const result = validateFaculty({
         ...validFaculty,
-        facultyNumber: "",
+        idNumbers: "",
       });
 
       assert.equal(result.success, false);
