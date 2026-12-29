@@ -46,7 +46,7 @@ export const facultyService = async (data: FacultySchema) => {
   const result = memberRepository.createFacultyRepository({
     firstName: data.firstName,
     surname: data.surname,
-    facultyNumber: data.facultyNumber,
+    idNumbers: data.idNumbers,
     email: data.email,
     departmentId,
     staffType: data.staffType,
