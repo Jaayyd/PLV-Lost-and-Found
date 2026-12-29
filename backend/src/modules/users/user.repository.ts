@@ -100,7 +100,7 @@ export const createStudentRepository = async ({
 export const createFacultyRepository = async ({
   firstName,
   surname,
-  facultyNumber,
+  idNumbers,
   email,
   departmentId,
   staffType,
@@ -121,7 +121,7 @@ export const createFacultyRepository = async ({
     //Insert into faculties
     await connection.execute<ResultSetHeader>(
       "INSERT INTO faculties(faculty_id, user_id, staff_type) VALUES (?, ?, ?)",
-      [facultyNumber, userId, staffType],
+      [idNumbers, userId, staffType],
     );
     await connection.commit();
     return findFacultyById(userId);
