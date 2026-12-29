@@ -13,28 +13,40 @@ import {
   PanelLeftOpen,
   Search,
 } from "lucide-react";
+import { clearSession, getSession } from "../../auth/services/session";
 
 const Sidebar = () => {
   const navigate = useNavigate();
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const user = getSession()?.user;
 
   const handleLogout = () => {
-    sessionStorage.clear();
-    navigate("/login", {replace: true})
-  }
+    clearSession();
+    navigate("/login", { replace: true });
+  };
 
   const menuItems = [
     { label: "Dashboard", icon: LayoutGrid, path: "/member" },
     { label: "Browse Items", icon: Search, path: "/member/items" },
-    { label: "Report Lost Item", icon: CircleAlert, path: "/member/report-lost" },
-    { label: "Report Found Item", icon: CircleCheck, path: "/member/report-found" },
+    {
+      label: "Report Lost Item",
+      icon: CircleAlert,
+      path: "/member/report-lost",
+    },
+    {
+      label: "Report Found Item",
+      icon: CircleCheck,
+      path: "/member/report-found",
+    },
     { label: "My Reports", icon: ClipboardList, path: "/member/reports" },
     { label: "My Claims", icon: BadgeCheck, path: "/member/claims" },
     { label: "Profile", icon: CircleUserRound, path: "/member/profile" },
   ];
 
   return (
-    <aside className={`sidebar-shell ${isCollapsed ? "sidebar-collapsed" : ""}`}>
+    <aside
+      className={`sidebar-shell ${isCollapsed ? "sidebar-collapsed" : ""}`}
+    >
       <header className="sidebar-header">
         <div className="sidebar-brand-mark">
           <img src={PLVLogo} alt="" />
@@ -86,13 +98,17 @@ const Sidebar = () => {
 
       <div className="mt-auto pb-[12px]">
         <div className="sidebar-profile">
-          <div className="sidebar-profile-avatar">JD</div>
+          <div className="sidebar-profile-avatar">
+            {user?.firstName[0]}
+            {user?.lastName[0]}
+          </div>
           <div className="sidebar-profile-details min-w-0 leading-none">
             <p className="truncate text-[11px] font-bold leading-tight">
-              Juan Dela Cruz
+              {user?.firstName} {user?.lastName}
             </p>
             <p className="mt-[3px] whitespace-nowrap text-[8.5px] font-medium leading-tight">
-              Member (BSIT 3-A · Student)
+              Member ({user?.profile.course?.courseCode}{" "}
+              {user?.profile.section?.sectionName} · {user?.role})
             </p>
           </div>
         </div>

@@ -9,8 +9,9 @@ import type { SubmitHandler } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import type {
   StudentFacultySignInFormValues,
-  LoginStudentFacultyResponse,
+  LoginResponse,
 } from "./types/student.type";
+import { saveSession } from "../services/session";
 
 export const StudentFacultySignInForm = () => {
   const {
@@ -27,17 +28,16 @@ export const StudentFacultySignInForm = () => {
     schoolId,
   }) => {
     try {
-      const result: LoginStudentFacultyResponse = await loginStudentFaculty({
+      const result: LoginResponse = await loginStudentFaculty({
         surname: surname,
         schoolId: schoolId,
       });
 
-      console.log(result)
-
+      console.log(result);
+      saveSession(result, remember);
       if (result.user?.role === "STUDENT" || result.user?.role === "FACULTY") {
         navigate("/member");
       }
-
     } catch (error) {
       setError("root", {
         message: error instanceof Error ? error.message : "Login failed",
@@ -62,6 +62,9 @@ export const StudentFacultySignInForm = () => {
             type="text"
             {...register("surname", {
               required: "Surname is required",
+              setValueAs: (v: string) => v.trim(),
+              minLength: { value: 2, message: "At least 2 characters" },
+              maxLength: { value: 20, message: "At most 20 characters" },
             })}
             placeholder="e.g., Dela Cruz"
             className="w-full rounded-lg border border-gray-300 py-3 pr-4 pl-12 outline-none focus:border-blue-800"
