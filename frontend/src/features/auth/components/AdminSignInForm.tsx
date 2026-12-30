@@ -1,16 +1,15 @@
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
-import { IdCard, LockKeyhole, Mail } from "lucide-react";
+import { Eye, EyeOff, IdCard, LockKeyhole, Mail } from "lucide-react";
 import { LoginButton } from "./common/LoginButton";
 import { loginAdmin } from "../services/auth.service";
 import { saveSession } from "../services/session";
 import type { AdminSignInFormValues } from "./types/student.type";
 
-const inputClass =
-  "w-full rounded-lg border border-gray-300 py-3 pr-4 pl-12 outline-none focus:border-blue-800";
-
 export const AdminSignInForm = () => {
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -45,7 +44,7 @@ export const AdminSignInForm = () => {
             type="email"
             aria-label="Email"
             placeholder="name@plv.edu.ph"
-            className={inputClass}
+            className= "input-field"
             {...register("email", {
               required: "Email is required",
               setValueAs: (v: string) => v.trim().toLowerCase(),
@@ -74,7 +73,7 @@ export const AdminSignInForm = () => {
             id="admin-school-id"
             aria-label="School ID"
             placeholder="ADMIN-0001"
-            className={inputClass}
+            className="input-field"
             {...register("schoolId", {
               required: "School ID is required",
               setValueAs: (v: string) => v.trim().toUpperCase(),
@@ -101,10 +100,10 @@ export const AdminSignInForm = () => {
           />
           <input
             id="admin-password"
-            type="password"
+            type={showPassword ? "text" : "password"}
             aria-label="Password"
             placeholder="Password"
-            className={inputClass}
+            className="input-field"
             {...register("passwords", {
               required: "Password is required",
               minLength: {
@@ -114,6 +113,19 @@ export const AdminSignInForm = () => {
               maxLength: { value: 40, message: "At most 40 characters" },
             })}
           />
+          <button
+            type="button"
+            onClick={() => setShowPassword((visible) => !visible)}
+            className="absolute top-1/2 right-4 -translate-y-1/2 text-gray-500 hover:text-blue-800"
+            aria-label={showPassword ? "Hide password" : "View password"}
+            aria-pressed={showPassword}
+          >
+            {showPassword ? (
+              <EyeOff className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Eye className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
         {errors.passwords && (
           <p className="error-text">{errors.passwords.message}</p>

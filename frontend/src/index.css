@@ -38,9 +38,75 @@
   .text-label {
     @apply text-sm font-semibold
   }
+
+  .input-field{
+    @apply w-full rounded-lg border border-gray-300 py-3 pr-4 pl-12 outline-none focus:border-blue-800
+  }
 }
 
 @layer components {
+  .auth-layout {
+    @apply grid min-h-screen grid-cols-1 overflow-x-hidden lg:grid-cols-[44%_56%];
+  }
+
+  .auth-left-panel {
+    @apply relative isolate flex min-h-[340px] flex-col justify-between gap-8 overflow-hidden px-6 py-8 text-white sm:px-10 lg:min-h-screen lg:p-15;
+    background-color: #1b3b8c;
+  }
+
+  .auth-watermark {
+    @apply pointer-events-none absolute top-1/2 left-1/2 z-[-1] w-[320px] -translate-x-1/2 -translate-y-1/2 opacity-[0.03] sm:w-[440px] lg:w-[900px];
+  }
+
+  .auth-brand {
+    @apply flex items-center gap-2;
+  }
+
+  .auth-brand-logo {
+    @apply h-12 w-12 object-contain;
+  }
+
+  .auth-brand-title {
+    @apply text-2xl font-bold;
+  }
+
+  .auth-brand-subtitle {
+    @apply text-xs font-bold text-blue-200;
+  }
+
+  .auth-hero-content {
+    @apply max-w-md space-y-5;
+  }
+
+  .auth-hero-badge {
+    @apply flex w-fit items-center gap-2 rounded-md px-4 py-2;
+    background-color: rgb(218 226 223 / 20%);
+  }
+
+  .auth-hero-title {
+    @apply space-y-1 text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl;
+  }
+
+  .auth-hero-description {
+    @apply text-blue-100;
+  }
+
+  .auth-footer {
+    @apply hidden text-sm text-blue-200 lg:block;
+  }
+
+  .auth-right-panel {
+    @apply relative flex min-h-screen flex-col justify-center bg-white px-6 py-16 sm:px-10 lg:px-20;
+  }
+
+  .auth-content {
+    @apply mx-auto w-full max-w-md space-y-8;
+  }
+
+  .auth-header {
+    @apply space-y-3;
+  }
+
   .sidebar-shell {
     @apply flex h-screen w-[252px] shrink-0 flex-col overflow-hidden px-[14px] py-[18px] text-white;
     background-color: var(--color-integrity-blue);

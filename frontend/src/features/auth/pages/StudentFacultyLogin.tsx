@@ -4,34 +4,34 @@ import { ShieldCheck } from "lucide-react";
 
 const StudentFacultyLogin = () => {
   return (
-    <main className="grid min-h-screen grid-cols-1 overflow-x-hidden lg:grid-cols-[44%_56%]">
+    <main className="auth-layout">
       {/* Left Panel */}
-      <section className="relative isolate flex min-h-[340px] flex-col justify-between gap-8 overflow-hidden bg-[#1b3b8c] px-6 py-8 text-white sm:px-10 lg:min-h-screen lg:p-15">
+      <section className="auth-left-panel">
         <img
           src={plvLogo}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 z-[-1] w-[320px] -translate-x-1/2 -translate-y-1/2 opacity-[0.03] sm:w-[440px] lg:w-[900px]"
+          className="auth-watermark"
         />
 
-        <div className="flex items-center gap-2">
+        <div className="auth-brand">
           <img
             src={plvLogo}
             alt="Pamantasan ng Lungsod ng Valenzuela"
-            className="h-12 w-12 object-contain"
+            className="auth-brand-logo"
           />
           <div>
-            <h1 className="text-2xl font-bold">
+            <h1 className="auth-brand-title">
               Integr<span className="highlights-text">IT</span>y
             </h1>
-            <p className="text-xs text-blue-200 font-bold">
+            <p className="auth-brand-subtitle">
               CAMPUS LOST & FOUND
             </p>
           </div>
         </div>
 
-        <div className="max-w-md space-y-5">
-          <div className="flex w-fit items-center gap-2 rounded-md bg-[#DAE2DF]/20 px-4 py-2">
+        <div className="auth-hero-content">
+          <div className="auth-hero-badge">
             <ShieldCheck
               className="h-4 w-4 shrink-0 text-[#FFDF9A]"
               aria-hidden="true"
@@ -41,7 +41,7 @@ const StudentFacultyLogin = () => {
             </p>
           </div>
 
-          <h2 className="space-y-1 text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl">
+          <h2 className="auth-hero-title">
             <div>Lost something?</div>
 
             <div>Found something?</div>
@@ -53,25 +53,25 @@ const StudentFacultyLogin = () => {
             </div>
           </h2>
 
-          <p className="text-blue-100">
+          <p className="auth-hero-description">
             The university's centralized inventory system connecting students,
             security guards, and faculty offices in real time.
           </p>
         </div>
 
-        <footer className="hidden text-sm text-blue-200 lg:block">
+        <footer className="auth-footer">
           IntegrITy System · Official Campus Lost & Found Repository
         </footer>
       </section>
 
       {/* Right Panel */}
 
-      <section className="relative flex min-h-screen flex-col justify-center bg-white px-6 py-16 sm:px-10 lg:px-20">
+      <section className="auth-right-panel">
         <p className="absolute top-6 right-6 text-xs text-gray-500 sm:top-8 sm:right-10 sm:text-sm lg:right-20">
           Academic Year 2024-2025
         </p>
-        <div className="mx-auto w-full max-w-md space-y-8">
-          <header className="space-y-3">
+        <div className="auth-content">
+          <header className="auth-header">
             <p className="text-sm text-gray-500">
               Campus Student & Faculty Services
             </p>
