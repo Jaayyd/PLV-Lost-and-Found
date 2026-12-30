@@ -34,7 +34,7 @@ REST API for the IntegrITy Campus Lost & Found System. See the [general README](
 
 ### Prerequisites
 
-- Node.js 22.18+
+- Node.js 20.19+ or 22.12+
 - npm
 - MySQL 8.0.16+ (older versions do not enforce `CHECK` constraints)
 
@@ -129,6 +129,8 @@ CLOUDINARY_SECRET_KEY=
 | `JWT_EXPIRES` | No | `15mins` |
 | `CLOUDINARY_*` | Not yet | — |
 
+`JWT_SECRET` and `JWT_EXPIRES` are used by the application but are not present in the checked-in `.env.example`; add them to your local `.env`.
+
 Never commit `.env`.
 
 ## Scripts and Testing
@@ -205,7 +207,7 @@ All roles log in through `POST /api/v1/auth/login`. The ID prefix selects the fl
 | Identifier | Flow | Body |
 | --- | --- | --- |
 | Starts with `ADMIN` | Admin | `email`, `idNumbers`, `passwords` |
-| Starts with `FAC` | Faculty | `surname`, `facultyNumber` |
+| Starts with `FAC` | Faculty | `surname`, `idNumbers` |
 | Anything else | Student | `surname`, `idNumbers` |
 
 Send the returned token on protected routes:
@@ -242,7 +244,7 @@ Successful responses are wrapped in `{ "data": ... }`.
 | `department` | `CEIT`, `COED`, `CABA`, `CAS`, `CPAG` |
 | Admin `idNumbers` | `ADMIN-NNNN` |
 | Student `idNumbers` | `NN-NNNN` |
-| `facultyNumber` | `FAC-NNNN` |
+| `idNumbers` (faculty login and registration) | `FAC-NNNN` |
 | `course` | A course code from `courses.sql` under the chosen department |
 | `section` | 3 to 4 characters; must exist for the course |
 | `staffType` | `Academic` or `Non-Academic` |
@@ -282,7 +284,7 @@ Successful responses are wrapped in `{ "data": ... }`.
 {
   "firstName": "Maria",
   "surname": "Lopez",
-  "facultyNumber": "FAC-0006",
+  "idNumbers": "FAC-0006",
   "email": "maria.lopez@plv.edu.ph",
   "department": "CEIT",
   "staffType": "Academic"
@@ -291,13 +293,13 @@ Successful responses are wrapped in `{ "data": ... }`.
 
 ### Login Response
 
-The user object key matches the role: `admin`, `faculty`, or `student`.
+Successful logins return a top-level `token` and `user` object. The `user.role` value identifies the role.
 
 ```json
 {
   "data": {
     "token": "<jwt>",
-    "student": {
+    "user": {
       "id": 21,
       "role": "STUDENT",
       "firstName": "Juan",

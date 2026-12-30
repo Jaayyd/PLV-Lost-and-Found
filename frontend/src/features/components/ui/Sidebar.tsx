@@ -1,47 +1,26 @@
-import { NavLink, useNavigate } from "react-router";
-import PLVLogo from "../../../assets/images/plvLogo.png";
 import { useState } from "react";
-import {
-  BadgeCheck,
-  CircleAlert,
-  CircleCheck,
-  CircleUserRound,
-  ClipboardList,
-  LayoutGrid,
-  LogOut,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Search,
-} from "lucide-react";
+import { NavLink, useNavigate } from "react-router";
+import { LogOut, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import PLVLogo from "../../../assets/images/plvLogo.png";
 import { clearSession, getSession } from "../../auth/services/session";
+import type { SidebarProps } from "../types/menu.type";
 
-const Sidebar = () => {
+const Sidebar = ({ items, portalLabel, loginPath }: SidebarProps) => {
   const navigate = useNavigate();
   const [isCollapsed, setIsCollapsed] = useState(false);
   const user = getSession()?.user;
 
+  const subtitle =
+    user?.role === "ADMIN"
+      ? `Admin · ${user.profile.department.departmentCode}`
+      : user?.role === "FACULTY"
+        ? `Faculty · ${user.profile.department.departmentCode}`
+        : `${user?.profile.course?.courseCode} ${user?.profile.section?.sectionName} · Student`;
+
   const handleLogout = () => {
     clearSession();
-    navigate("/login", { replace: true });
+    navigate(loginPath, { replace: true });
   };
-
-  const menuItems = [
-    { label: "Dashboard", icon: LayoutGrid, path: "/member" },
-    { label: "Browse Items", icon: Search, path: "/member/items" },
-    {
-      label: "Report Lost Item",
-      icon: CircleAlert,
-      path: "/member/report-lost",
-    },
-    {
-      label: "Report Found Item",
-      icon: CircleCheck,
-      path: "/member/report-found",
-    },
-    { label: "My Reports", icon: ClipboardList, path: "/member/reports" },
-    { label: "My Claims", icon: BadgeCheck, path: "/member/claims" },
-    { label: "Profile", icon: CircleUserRound, path: "/member/profile" },
-  ];
 
   return (
     <aside
@@ -76,16 +55,16 @@ const Sidebar = () => {
 
       <div className="sidebar-member-label">
         <span className="h-[6px] w-[6px] rounded-full bg-[#ffc62f]" />
-        <span>Member Portal</span>
+        <span>{portalLabel}</span>
       </div>
 
-      <nav className="mt-[10px] space-y-[1px]" aria-label="Member portal">
-        {menuItems.map(({ label, icon: Icon, path }) => (
+      <nav className="mt-[10px] space-y-[1px]" aria-label={portalLabel}>
+        {items.map(({ label, icon: Icon, path }) => (
           <NavLink
             key={path}
             to={path}
-            end={path === "/member"}
-            type="button"
+            end={path === "/member" || path === "/admin"}
+            title={label}
             className={({ isActive }) =>
               `sidebar-nav-item ${isActive ? "sidebar-nav-item-active" : ""}`
             }
@@ -107,8 +86,7 @@ const Sidebar = () => {
               {user?.firstName} {user?.lastName}
             </p>
             <p className="mt-[3px] whitespace-nowrap text-[8.5px] font-medium leading-tight">
-              Member ({user?.profile.course?.courseCode}{" "}
-              {user?.profile.section?.sectionName} · {user?.role})
+              {subtitle}
             </p>
           </div>
         </div>
