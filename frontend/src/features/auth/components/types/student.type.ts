@@ -7,7 +7,7 @@ export interface StudentFacultySignInFormValues {
 
 export interface AdminSignInFormValues {
   email: string;
-  idNumbers: string;
+  schoolId: string;
   passwords: string;
 }
 

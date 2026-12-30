@@ -27,6 +27,7 @@ export const loginStudentFaculty = ({
 
 export const loginAdmin = ({
   email,
-  idNumbers,
+  schoolId,
   passwords,
-}: AdminSignInFormValues) => login({ email, idNumbers, passwords });
+}: AdminSignInFormValues) =>
+  login({ email, idNumbers: schoolId, passwords });

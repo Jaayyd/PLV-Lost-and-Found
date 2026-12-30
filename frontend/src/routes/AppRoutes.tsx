@@ -16,7 +16,13 @@ import MemberMyReports from "../features/users/pages/MemberMyReports";
 import MemberMyClaims from "../features/users/pages/MemberMyClaims";
 import MemberProfile from "../features/users/pages/MemberProfile";
 
-import { AdminDashboard } from "../features/admin/pages/AdminDashboard";
+import AdminDashboard from "../features/admin/pages/AdminDashboard";
+import ManageUsers from "../features/admin/pages/ManageUsers";
+import ManageItems from "../features/admin/pages/ManageItems";
+import Profile from "../features/admin/pages/Profile";
+import Reports from "../features/admin/pages/Reports";
+import CoursesSections from "../features/admin/pages/CoursesSections";
+import VerifyClaims from "../features/admin/pages/VerifyClaims";
 
 const router = createBrowserRouter([
   //Public
@@ -50,7 +56,15 @@ const router = createBrowserRouter([
       {
         path: "/admin",
         element: <AdminLayout />,
-        children: [{ index: true, element: <AdminDashboard /> }],
+        children: [
+          { index: true, element: <AdminDashboard /> },
+          { path: "users", element: <ManageUsers /> },
+          { path: "manage-items", element: <ManageItems /> },
+          { path: "verify-claims", element: <VerifyClaims /> },
+          { path: "courses-sections", element: <CoursesSections /> },
+          { path: "reports", element: <Reports /> },
+          { path: "profile", element: <Profile /> },
+        ],
       },
     ],
   },

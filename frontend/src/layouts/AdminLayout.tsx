@@ -1,18 +1,16 @@
-import { Outlet, useNavigate } from "react-router";
-import { clearSession } from "../features/auth/services/session";
+import { Outlet } from "react-router";
+import Sidebar from "../features/components/ui/Sidebar";
+import { adminMenuItems } from "../features/components/ui/itemMenu";
 
 export const AdminLayout = () => {
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    clearSession();
-    navigate("/admin/login", { replace: true });
-  };
-
   return (
-    <div className="min-h-screen p-5">
-      <button type="button" onClick={handleLogout}>Log Out</button>
-      <main>
+    <div className="flex min-h-screen bg-white">
+      <Sidebar
+        items={adminMenuItems}
+        portalLabel="Admin Portal"
+        loginPath="/admin/login"
+      />
+      <main className="flex-1 p-5">
         <Outlet />
       </main>
     </div>
