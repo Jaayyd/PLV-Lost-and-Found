@@ -1,6 +1,6 @@
 # IntegrITy — Campus Lost & Found System
 
-![Node.js](https://img.shields.io/badge/Node.js-22.22%2B-339933?logo=node.js&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20.19%2B%20or%2022.12%2B-339933?logo=node.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white)
@@ -9,7 +9,7 @@
 **IntegrITy** is a Campus Lost & Found System for Pamantasan ng Lungsod ng Valenzuela (PLV). It aims to give students, faculty, and administrators one place to report lost items, log found items, and manage item claims.
 
 > [!NOTE]
-> This project is **under active development**. Authentication and member registration work on the backend. The frontend currently has the student/faculty sign-in page and an early member portal. Lost items, found items, and claims are not built yet.
+> This project is **under active development**. Authentication and protected member/admin layouts are implemented. Item reporting, claims, and most portal feature pages are not implemented yet.
 
 ## Documentation
 
@@ -23,10 +23,11 @@
 | Area | Backend | Frontend |
 | --- | --- | --- |
 | Student login | Done | Done |
-| Faculty login | Done | Form submits; no redirect yet |
-| Admin registration, login, profile | Done | Not started |
+| Faculty login | Done | Done; redirects to member portal |
+| Admin registration, login, profile | Done | Done |
 | Student and faculty registration | Done | Not started |
-| Member portal | — | Layout and sidebar only |
+| Member portal | — | Protected layout, sidebar, and placeholder pages |
+| Admin portal | — | Protected layout, sidebar, and placeholder pages |
 | Lost and found reports | Database tables only | Not started |
 | Claims | Database tables only | Not started |
 | Image uploads | Configured, not used | Not started |
@@ -48,10 +49,10 @@ Browser  →  Frontend (Vite, :5173)  →  Backend API (Express, :3000)  →  My
 
 ## Quick Start
 
-**Requirements:** Node.js 22.22+, npm, MySQL 8.0.16+
+**Requirements:** Node.js 20.19+ or 22.12+, npm, MySQL 8
 
 ```bash
-git clone https://github.com/Jade-22-dev/PLV-Lost-and-Found.git
+git clone https://github.com/Jaayyd/PLV-Lost-and-Found.git
 cd PLV-Lost-and-Found
 ```
 
@@ -103,8 +104,8 @@ Student and faculty login is passwordless by design. Anyone who knows both value
 - [x] Authentication and role-based authorization
 - [x] Admin-managed student and faculty registration
 - [x] Student and faculty sign-in page
-- [ ] Faculty redirect and protected routes in the frontend
-- [ ] Admin portal
+- [x] Faculty redirect and protected routes in the frontend
+- [x] Admin sign-in and protected admin portal layout
 - [ ] Lost and found reports
 - [ ] Claims and verification
 - [ ] Image uploads
