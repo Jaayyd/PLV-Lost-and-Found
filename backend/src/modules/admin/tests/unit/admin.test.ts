@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import {
   loginAdminSchema,
   registerAdminSchema,
-} from "../schemas/admin.schema.js";
-import safeParse from "../../../utils/safeParse.js";
-import AppError from "../../../utils/AppError.js";
+} from "../../schemas/admin.schema.js";
+import safeParse from "../../../../utils/safeParse.js";
+import AppError from "../../../../utils/AppError.js";
 
 const validRegistration = {
   firstName: "Juan",
